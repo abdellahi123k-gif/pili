@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><g fill="none" stroke="#d9ffb0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M36 40h104a10 10 0 0 1 10 10v44a10 10 0 0 1-10 10H78l-22 18v-18H36a10 10 0 0 1-10-10V50a10 10 0 0 1 10-10z"/>
+<path d="M180 70h104a10 10 0 0 1 10 10v44a10 10 0 0 1-10 10h-20v18l-22-18h-62a10 10 0 0 1-10-10V80a10 10 0 0 1 10-10z"/>
+<text x="88" y="82" fill="#d9ffb0" stroke="none" font-family="Lexend, sans-serif" font-size="30" text-anchor="middle">Bonjour</text>
+<text x="232" y="114" fill="#d9ffb0" stroke="none" font-family="sans-serif" font-size="30" text-anchor="middle">مرحبا</text>
+<path d="M150 150c0-14 20-14 20 0v14a8 8 0 0 1-16 0" /><circle cx="160" cy="150" r="3"/>
+<path d="M128 160a30 30 0 0 1 0-20M192 160a30 30 0 0 0 0-20" stroke-dasharray="3 5"/></g></svg>

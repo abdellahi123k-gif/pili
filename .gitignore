@@ -1,0 +1,12 @@
+ref/
+_archive/
+node_modules/
+__pycache__/
+*.log
+captures/
+maquette/
+.env
+.env.*
+.vercel/
+.DS_Store
+Thumbs.db

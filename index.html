@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="fr" data-theme="frost" data-room="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le musée des réussites de l'Humanité · 2006 → 2046</title>
+<meta name="description" content="Un musée à parcourir en faisant défiler : cinq salles, de 2006 à 2046, entre archives et souvenirs du futur.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23d4561a%22/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Lexend-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/musee.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<a class="skip" href="#salle-1" data-go="1">Aller directement à la salle 1</a>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bars" aria-hidden="true"><div class="bar bar-top"></div><div class="bar bar-bot"></div></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hd">
+  <span class="hd-brand">Musée <span class="hd-years">2006 → 2046</span></span>
+  <span class="hd-where" id="progRoom" aria-hidden="true"></span>
+  <!-- keyboard controls: invisible until they receive focus -->
+  <nav class="kbd" aria-label="Commandes de visite au clavier">
+    <p class="kbd-help">Flèches haut et bas, ou barre d'espace : objet suivant ou précédent. Touche P : mettre les animations en pause.</p>
+    <ul>
+      <li><button type="button" data-step="-1">Étape précédente</button></li>
+      <li><button type="button" data-step="1">Étape suivante</button></li>
+      <li><button type="button" data-go="0">Entrée</button></li>
+      <li><button type="button" data-go="1">Salle 1</button></li>
+      <li><button type="button" data-go="2">Salle 2</button></li>
+      <li><button type="button" data-go="3">Salle 3</button></li>
+      <li><button type="button" data-go="4">Salle 4</button></li>
+      <li><button type="button" data-go="5">Salle 5</button></li>
+      <li><button type="button" data-go="6">Sortie</button></li>
+      <li><button type="button" data-pause aria-pressed="false">Mettre les animations en pause</button></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- ============ Entrée ============ -->
+  <section class="entry" id="entree" aria-labelledby="titre">
+    <h1 id="titre" tabindex="-1">Le musée des réussites de l'Humanité</h1>
+    <p class="entry-sub">2006 → 2046. Vous revenez du futur, et vos souvenirs commencent déjà à s'effacer. Entrez avant qu'ils disparaissent.</p>
+    <div class="frise" id="frise">
+      <p class="sr-only">Frise de 2006 à 2046 : nette jusqu'en 2026, elle s'efface ensuite jusqu'à 2046.</p>
+      <div class="frise-solid" aria-hidden="true"></div>
+      <div class="frise-fade" id="friseFade" aria-hidden="true"></div>
+      <div class="frise-marks" id="friseMarks" aria-hidden="true"></div>
+      <span class="frise-orb" id="orb" aria-hidden="true"></span>
+    </div>
+    <p class="entry-hint" id="hint"><span class="hint-arrow" aria-hidden="true"></span>Faites défiler pour entrer</p>
+  </section>
+
+  <!-- the year the camera flies through (dive and passages) -->
+  <div class="fly" id="fly" aria-hidden="true">
+    <p class="fly-l" data-k="0"></p><p class="fly-l" data-k="1"></p><p class="fly-l" data-k="2"></p>
+    <p class="fly-sub"></p>
+  </div>
+
+  <!-- ============ Salle 1 · 2006 → 2012 · roue en orbite ============ -->
+  <section class="room r1" id="salle-1" data-room="1" aria-labelledby="t1">
+    <div class="r1-years" aria-hidden="true"><div class="odo" id="odo1"><span>2006</span><span>2007</span><span>2008</span><span>2012</span></div></div>
+    <div class="room-head">
+      <p class="kicker">Salle 1 · 2006 → 2012</p>
+      <h2 id="t1" tabindex="-1">Le monde se connecte</h2>
+    </div>
+    <div class="wheel" aria-hidden="true">
+      <svg class="wheel-orbit" viewBox="0 0 400 400" preserveAspectRatio="none"><ellipse cx="200" cy="200" rx="190" ry="150"/><ellipse class="faint" cx="200" cy="200" rx="160" ry="120"/></svg>
+      <span class="w-item" data-icon="pluton"></span><span class="w-item" data-icon="iphone"></span><span class="w-item" data-icon="bitcoin"></span><span class="w-item" data-icon="higgs"></span>
+    </div>
+    <div class="cartels">
+      <article class="cartel" data-year="2006.64" data-medium="journal">
+        <p class="tag" data-kind="archive">Archive</p>
+        <p class="c-date"><time datetime="2006-08-24">24 août 2006</time></p>
+        <h3>Pluton devient planète naine.</h3>
+        <figure class="c-fig"><img src="assets/images/s1-pluton.webp" width="640" height="480" alt="Pluton photographiée par la sonde New Horizons : une sphère claire marquée d&#x27;une grande plaine en forme de cœur." decoding="async"><figcaption>NASA / JHUAPL / SwRI · domaine public</figcaption></figure>
+        <p class="c-txt c-long">À Prague, l'Union astronomique internationale adopte pour la première fois une définition officielle de la planète : tourner autour du Soleil, être assez massive pour être ronde, et avoir fait le ménage autour de son orbite. Pluton, qui partage sa zone avec d'autres corps de la ceinture de Kuiper, ne remplit pas ce dernier critère. Le Système solaire passe de neuf à huit planètes, et les manuels du monde entier sont réécrits.</p>
+        <p class="c-txt c-court">À Prague, l'Union astronomique internationale adopte une définition de la planète. Pluton ne la remplit pas : le Système solaire passe de neuf à huit planètes.</p>
+        <p class="why"><em>Au musée parce que</em> la science sait changer d'avis quand les preuves changent.</p>
+      </article>
+      <article class="cartel" data-year="2007.02" data-medium="journal">
+        <p class="tag" data-kind="archive">Archive</p>
+        <p class="c-date"><time datetime="2007-01-09">9 janvier 2007</time></p>
+        <h3>L'iPhone est présenté.</h3>
+        <figure class="c-fig"><img src="assets/images/s1-iphone.webp" width="640" height="480" alt="Le premier iPhone posé de biais : un écran noir sans clavier, un seul bouton rond en bas." decoding="async"><figcaption>Carl Berkeley · CC BY-SA 2.0</figcaption></figure>
+        <p class="c-txt c-long">À San Francisco, Apple présente un téléphone sans clavier physique : tout se fait au doigt, sur un grand écran tactile multipoint qui reconnaît plusieurs doigts à la fois. On zoome en écartant deux doigts, on fait défiler d'un geste. Le téléphone devient un ordinateur de poche connecté à Internet, et l'année suivante ouvrira la voie à des millions d'applications.</p>
+        <p class="c-txt c-court">Un téléphone sans clavier physique, piloté au doigt sur un écran multitouch.</p>
+        <p class="why"><em>Au musée parce que</em> l'ordinateur tient désormais dans la poche.</p>
+      </article>
+      <article class="cartel" data-year="2008.83" data-medium="journal">
+        <p class="tag" data-kind="archive">Archive</p>
+        <p class="c-date"><time datetime="2008-10-31">31 octobre 2008</time></p>
+        <h3>Le livre blanc Bitcoin.</h3>
+        <figure class="c-fig"><img src="assets/images/s1-blocs.webp" width="640" height="480" alt="Schéma de deux blocs reliés : chaque bloc contient l&#x27;empreinte du bloc précédent et un arbre d&#x27;empreintes des transactions." decoding="async"><figcaption>Matthäus Wander · CC BY-SA 3.0</figcaption></figure>
+        <p class="c-txt c-long">Une personne ou un groupe signant « Satoshi Nakamoto » publie un document de neuf pages. Il décrit une monnaie numérique qui circule directement d'une personne à une autre, sans banque centrale. Pour éviter qu'un même jeton soit dépensé deux fois, toutes les transactions sont inscrites dans un registre public partagé, organisé en blocs enchaînés. Le premier bloc sera créé en janvier 2009.</p>
+        <p class="c-txt c-court">Satoshi Nakamoto publie neuf pages décrivant une monnaie numérique sans banque centrale, fondée sur une chaîne de blocs.</p>
+        <p class="why"><em>Au musée parce que</em> l'idée de la blockchain naît ici.</p>
+      </article>
+      <article class="cartel" data-year="2012.51" data-medium="journal">
+        <p class="tag" data-kind="archive">Archive</p>
+        <p class="c-date"><time datetime="2012-07-04">4 juillet 2012</time></p>
+        <h3>Le boson de Higgs.</h3>
+        <figure class="c-fig"><img src="assets/images/s1-cms.webp" width="640" height="480" alt="Le détecteur CMS du CERN : une machine circulaire immense, faite de couches de câbles et d&#x27;aimants, entourée de passerelles." decoding="async"><figcaption>SimonWaldherr · CC BY-SA 4.0</figcaption></figure>
+        <p class="c-txt c-long">Au CERN, près de Genève, les expériences ATLAS et CMS annoncent la découverte d'une nouvelle particule correspondant au boson prédit en 1964 par Peter Higgs et d'autres physiciens. Ce boson explique pourquoi les particules ont une masse. Il a fallu le plus grand accélérateur du monde, un anneau de 27 km, et des milliers de chercheurs de dizaines de pays. Le prix Nobel de physique suit en 2013.</p>
+        <p class="c-txt c-court">Au CERN, les expériences du Grand collisionneur de hadrons annoncent la découverte de la particule prédite en 1964.</p>
+        <p class="why"><em>Au musée parce qu'</em>il a fallu près de cinquante ans et des milliers de chercheurs pour la trouver.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Salle 2 · 2013 → 2019 · rail et projecteur ============ -->
+  <section class="room r2" id="salle-2" data-room="2" aria-labelledby="t2">
+    <div class="room-head">
+      <p class="kicker">Salle 2 · 2013 → 2019</p>
+      <h2 id="t2" tabindex="-1">Écouter l'Univers</h2>
+    </div>
+    <p class="r2-years" aria-hidden="true">2013 — 2019</p>
+    <div class="rail" aria-hidden="true">
+      <div class="rail-beam"></div>
+      <svg class="rail-svg" viewBox="0 0 1000 400" preserveAspectRatio="none"><path id="railPath" d="M20 90 C 260 420, 700 420, 980 60"/></svg>
+      <span class="r-item" data-icon="ondes"></span><span class="r-item" data-icon="paris"></span><span class="r-item" data-icon="fusee"></span><span class="r-item" data-icon="trounoir"></span>
+    </div>
+    <div class="cartels">
+      <article class="cartel" data-year="2015.70" data-medium="tv">
+        <p class="tag" data-kind="archive">Archive</p>
+        <p class="c-date"><time datetime="2015-09-14">14 septembre 2015</time></p>
+        <h3>Les ondes gravitationnelles détectées.</h3>
+        <figure class="c-fig"><img src="assets/images/s2-ligo.webp" width="960" height="540" alt="Vue aérienne du détecteur LIGO de Hanford : un long bras rectiligne de plusieurs kilomètres traverse le désert." decoding="async"><figcaption>LIGO Laboratory · domaine public</figcaption></figure>
+        <p class="c-txt c-long">Aux États-Unis, les deux détecteurs LIGO captent un minuscule frémissement de l'espace-temps, plus petit qu'une fraction de la taille d'un proton. Il vient de la fusion de deux trous noirs, il y a plus d'un milliard d'années. Einstein avait prédit ces ondes en 1916 sans croire qu'on pourrait un jour les mesurer. La découverte, annoncée en février 2016, reçoit le prix Nobel de physique en 2017.</p>
+        <p class="c-txt c-court">Les détecteurs LIGO captent la déformation de l'espace-temps causée par la fusion de deux trous noirs, un siècle après la prédiction d'Einstein.</p>
+        <p class="why"><em>Au musée parce que</em> l'Humanité apprend à « écouter » l'Univers.</p>
+      </article>
+      <article class="cartel" data-year="2015.95" data-medium="tv">
+        <p class="tag" data-kind="archive">Archive</p>
+        <p class="c-date"><time datetime="2015-12-12">12 décembre 2015</time></p>
+        <h3>L'Accord de Paris.</h3>
+        <figure class="c-fig"><img src="assets/images/s2-cop21.webp" width="960" height="540" alt="Le site de la COP21 au Bourget : une allée de colonnes aux couleurs des drapeaux des pays participants." decoding="async"><figcaption>Jmdigne · CC BY-SA 4.0</figcaption></figure>
+        <p class="c-txt c-long">À la COP21, au Bourget, 195 délégations adoptent un accord commun : contenir le réchauffement climatique bien en dessous de 2 °C par rapport à l'ère préindustrielle, et poursuivre les efforts pour le limiter à 1,5 °C. Chaque pays présente ses propres engagements et doit les revoir à la hausse tous les cinq ans. C'est la première fois que presque tous les pays du monde s'engagent ensemble sur le climat.</p>
+        <p class="c-txt c-court">195 délégations s'engagent à limiter le réchauffement climatique bien en dessous de 2 °C.</p>
+        <p class="why"><em>Au musée parce que</em> c'est le premier accord climatique universel.</p>
+      </article>
+      <article class="cartel" data-year="2015.97" data-medium="tv">
+        <p class="tag" data-kind="archive">Archive</p>
+        <p class="c-date"><time datetime="2015-12-21">21 décembre 2015</time></p>
+        <h3>Une fusée revient se poser.</h3>
+        <figure class="c-fig"><img src="assets/images/s2-falcon9.webp" width="960" height="540" alt="Pose longue de nuit : la traînée lumineuse du premier étage qui redescend se termine au centre d&#x27;une aire d&#x27;atterrissage circulaire." decoding="async"><figcaption>SpaceX · CC0</figcaption></figure>
+        <p class="c-txt c-long">En Floride, le premier étage d'une fusée Falcon 9 envoie onze satellites en orbite, puis fait demi-tour, rallume ses moteurs et se pose à la verticale sur une aire d'atterrissage. Jusque-là, ces étages étaient perdus après chaque lancement. Réutiliser la partie la plus chère d'une fusée change l'économie de l'espace : les lancements deviennent plus fréquents et moins coûteux.</p>
+        <p class="c-txt c-court">Le premier étage d'une Falcon 9 atterrit à la verticale après avoir envoyé des satellites en orbite.</p>
+        <p class="why"><em>Au musée parce que</em> les fusées réutilisables font baisser le prix de l'espace.</p>
+      </article>
+      <article class="cartel" data-year="2019.27" data-medium="tv">
+        <p class="tag" data-kind="archive">Archive</p>
+        <p class="c-date"><time datetime="2019-04-10">10 avril 2019</time></p>
+        <h3>La première image d'un trou noir.</h3>
+        <figure class="c-fig"><img src="assets/images/s2-m87.webp" width="960" height="540" alt="L&#x27;image du trou noir de M87 : un anneau lumineux flou autour d&#x27;une ombre centrale noire." decoding="async"><figcaption>EHT Collaboration · CC BY 4.0</figcaption></figure>
+        <p class="c-txt c-long">Huit radiotélescopes répartis sur plusieurs continents travaillent ensemble comme un seul télescope de la taille de la Terre : l'Event Horizon Telescope. Après deux ans de calculs, il dévoile l'ombre du trou noir au centre de la galaxie M87, à 55 millions d'années-lumière, entourée d'un anneau de matière brûlante. Jusque-là, personne n'avait jamais vu un trou noir.</p>
+        <p class="c-txt c-court">Huit radiotélescopes reliés en un « télescope » grand comme la Terre photographient l'ombre du trou noir de la galaxie M87.</p>
+        <p class="why"><em>Au musée parce que</em> l'invisible devient visible.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Salle 3 · 2020 → 2026 · grille et collisions ============ -->
+  <section class="room r3" id="salle-3" data-room="3" aria-labelledby="t3">
+    <p class="r3-years" aria-hidden="true"><span>2020</span><span class="r3-arrow">→</span><span class="r3-now" data-t="2026">2026</span></p>
+    <div class="room-head">
+      <p class="kicker">Salle 3 · 2020 → 2026</p>
+      <h2 id="t3" tabindex="-1">Le présent</h2>
+    </div>
+    <div class="grid" aria-hidden="true">
+      <span class="g-item" data-icon="arn"><span class="g-lab">2020</span></span>
+      <span class="g-item" data-icon="proteine"><span class="g-lab">2020</span></span>
+      <span class="g-item" data-icon="webb"><span class="g-lab">2022</span></span>
+      <span class="g-item" data-icon="fusion"><span class="g-lab">2022</span></span>
+      <span class="g-item g-here" data-icon="nuit"><span class="g-lab">2026</span></span>
+      <span class="g-badge">Au centre</span>
+    </div>
+    <div class="r3-frise" aria-hidden="true">
+      <div class="r3-solid"></div>
+      <span class="r3-here">Vous êtes ici</span>
+      <div class="r3-broken"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="cartels">
+      <article class="cartel" data-year="2020.92" data-medium="wiki">
+        <p class="tag" data-kind="archive">Archive</p>
+        <p class="c-date"><time datetime="2020-12-02">2 décembre 2020</time></p>
+        <h3>Les vaccins à ARN messager.</h3>
+        <figure class="c-fig"><img src="assets/images/s3-arn.webp" width="640" height="480" alt="Modèle 3D d&#x27;une molécule d&#x27;ARN : un ruban en hélice d&#x27;où partent les bases, comme les barreaux d&#x27;une échelle." decoding="async"><figcaption>Vossman · CC BY-SA 3.0</figcaption></figure>
+        <p class="c-txt c-long">Au Royaume-Uni, un premier vaccin contre la Covid-19 utilisant l'ARN messager est autorisé, moins d'un an après l'apparition du virus. Au lieu d'injecter le virus, on donne aux cellules une recette temporaire pour fabriquer une protéine du virus, que le corps apprend à reconnaître. Cette technique, étudiée pendant des décennies, vaut le prix Nobel de médecine 2023 à Katalin Karikó et Drew Weissman.</p>
+        <p class="c-txt c-court">Un premier vaccin contre la Covid-19 à ARN messager est autorisé moins d'un an après l'apparition du virus.</p>
+        <p class="why"><em>Au musée parce que</em> la science n'était jamais allée aussi vite pour protéger le monde.</p>
+      </article>
+      <article class="cartel" data-year="2020.92" data-medium="wiki">
+        <p class="tag" data-kind="archive">Archive</p>
+        <p class="c-date"><time datetime="2020-11">novembre 2020</time></p>
+        <h3>AlphaFold prédit la forme des protéines.</h3>
+        <figure class="c-fig"><img src="assets/images/s3-proteine.webp" width="640" height="480" alt="Une protéine (la myoglobine) dessinée en rubans : une chaîne repliée en hélices autour d&#x27;une petite molécule." decoding="async"><figcaption>AzaToth · domaine public</figcaption></figure>
+        <p class="c-txt c-long">Lors du concours scientifique CASP14, le programme d'intelligence artificielle AlphaFold prédit la forme en trois dimensions des protéines avec une précision proche des mesures de laboratoire. Or la forme d'une protéine décide de son rôle dans le corps. Ce qui demandait des mois d'expériences prend désormais quelques minutes, et des centaines de millions de structures sont publiées gratuitement. Ses créateurs reçoivent le prix Nobel de chimie en 2024.</p>
+        <p class="c-txt c-court">Un programme d'intelligence artificielle prédit la structure 3D des protéines avec une précision proche de l'expérience ; ses créateurs reçoivent le prix Nobel de chimie en 2024.</p>
+        <p class="why"><em>Au musée parce qu'</em>un problème vieux de cinquante ans est résolu.</p>
+      </article>
+      <article class="cartel" data-year="2022.53" data-medium="wiki">
+        <p class="tag" data-kind="archive">Archive</p>
+        <p class="c-date"><time datetime="2022-07-12">12 juillet 2022</time></p>
+        <h3>Les premières images de James Webb.</h3>
+        <figure class="c-fig"><img src="assets/images/s3-webb.webp" width="640" height="480" alt="Le premier champ profond de Webb : des milliers de galaxies, points et arcs lumineux sur fond noir." decoding="async"><figcaption>NASA, ESA, CSA, STScI · domaine public</figcaption></figure>
+        <p class="c-txt c-long">Lancé le jour de Noël 2021 et déplié dans l'espace à 1,5 million de kilomètres de la Terre, le télescope spatial James Webb livre ses premières images. Grâce à l'infrarouge, il voit à travers la poussière et capte la lumière de galaxies formées quelques centaines de millions d'années seulement après le Big Bang. Regarder si loin, c'est regarder très loin dans le passé.</p>
+        <p class="c-txt c-court">Le télescope spatial révèle des galaxies formées peu après le Big Bang.</p>
+        <p class="why"><em>Au musée parce que</em> nous voyons plus loin dans le passé que jamais.</p>
+      </article>
+      <article class="cartel" data-year="2022.93" data-medium="wiki">
+        <p class="tag" data-kind="archive">Archive</p>
+        <p class="c-date"><time datetime="2022-12-05">5 décembre 2022</time></p>
+        <h3>La fusion produit plus qu'elle ne reçoit.</h3>
+        <figure class="c-fig"><img src="assets/images/s3-nif.webp" width="640" height="480" alt="L&#x27;intérieur de la chambre de cible du NIF : une sphère de métal percée de hublots, et la longue pointe qui tient la cible au centre." decoding="async"><figcaption>LLNL · domaine public</figcaption></figure>
+        <p class="c-txt c-long">Au laboratoire NIF, en Californie, 192 lasers frappent une capsule plus petite qu'un grain de poivre. Pour la première fois, la réaction de fusion libère plus d'énergie que celle des lasers envoyée sur la cible. C'est le même principe que celui qui fait briller le Soleil. On est encore loin d'une centrale, mais la preuve est faite que l'« ignition » est possible.</p>
+        <p class="c-txt c-court">Aux États-Unis, le laboratoire NIF obtient pour la première fois plus d'énergie de fusion que l'énergie laser envoyée sur la cible.</p>
+        <p class="why"><em>Au musée parce que</em> l'énergie des étoiles devient un objectif réaliste.</p>
+      </article>
+      <article class="cartel cartel-here" data-year="2026.92" data-medium="notif">
+        <p class="tag" data-kind="ici">Vous êtes ici</p>
+        <p class="c-date"><time datetime="2026-12-03">3 décembre 2026</time></p>
+        <h3>La 20ème Nuit de l'Info.</h3>
+        <figure class="c-fig"><img src="assets/images/f-nuit.svg" width="320" height="200" alt="Illustration : un écran avec du code, une tasse de café fumante et un croissant de lune." decoding="async"><figcaption>Illustration originale</figcaption></figure>
+        <p class="c-txt c-long">Ce soir, des milliers d'étudiants, en France et ailleurs, codent toute une nuit pour relever des défis. Le sujet de cette 20ème édition : imaginer le musée des réussites de l'Humanité entre 2006 et 2046. Vous êtes en train de le visiter. À partir d'ici, le musée quitte les archives : ce qui suit sont des souvenirs du futur, encore nets pour quelques années, puis de plus en plus flous.</p>
+        <p class="c-txt c-court">Des milliers d'étudiants codent toute une nuit pour imaginer ce musée.</p>
+        <p class="why"><em>Au musée parce que</em> l'avenir commence souvent par une nuit blanche.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Salle 4 · 2027 → 2036 · la branche qui pousse ============ -->
+  <section class="room r4" id="salle-4" data-room="4" aria-labelledby="t4">
+    <div class="room-head">
+      <p class="kicker">Salle 4 · 2027 → 2036</p>
+      <h2 id="t4" tabindex="-1">Le futur proche</h2>
+      <p class="room-note">Souvenirs encore nets</p>
+    </div>
+    <div class="tree" aria-hidden="true">
+      <svg class="tree-svg" viewBox="0 0 1000 600" preserveAspectRatio="none">
+        <path class="tree-main" id="treeMain" d=""/>
+        <g class="tree-twigs" id="treeTwigs"></g>
+      </svg>
+      <span class="t-node" data-icon="langues"><span class="t-lab">2029</span></span>
+      <span class="t-node" data-icon="beton"><span class="t-lab">2031</span></span>
+      <span class="t-node" data-icon="grippe"><span class="t-lab">2033</span></span>
+      <span class="t-node" data-icon="mine"><span class="t-lab">2035</span></span>
+    </div>
+    <div class="cartels">
+      <article class="cartel" data-year="2029" data-medium="ar">
+        <p class="tag" data-kind="futur">Souvenir du futur</p>
+        <p class="c-date"><time datetime="2029">2029</time></p>
+        <h3>Chaque classe parle toutes les langues.</h3>
+        <figure class="c-fig"><img src="assets/images/f-langues.svg" width="320" height="200" alt="Illustration : deux bulles de dialogue, « Bonjour » et « مرحبا », reliées par un écouteur." decoding="async"><figcaption>Illustration originale</figcaption></figure>
+        <p class="c-txt c-long">Des écouteurs de traduction instantanée deviennent un équipement scolaire gratuit, comme les manuels. Le professeur parle dans sa langue, chaque élève l'entend dans la sienne, presque sans délai, et peut répondre de la même façon. Un élève arrivé la veille d'un autre pays suit le cours dès le premier jour. Les langues ne disparaissent pas pour autant : on les apprend par plaisir, plus par obligation.</p>
+        <p class="c-txt c-court">Des écouteurs de traduction instantanée deviennent un équipement scolaire gratuit. Un élève arrivé la veille suit le cours dans sa langue.</p>
+        <p class="why"><em>Au musée parce que</em> plus personne n'est exclu par sa langue.</p>
+      </article>
+      <article class="cartel" data-year="2031" data-medium="ar">
+        <p class="tag" data-kind="futur">Souvenir du futur</p>
+        <p class="c-date"><time datetime="2031">2031</time></p>
+        <h3>Le béton qui respire.</h3>
+        <figure class="c-fig"><img src="assets/images/f-beton.svg" width="320" height="200" alt="Illustration : trois immeubles dont les murs aspirent des flèches marquées CO₂." decoding="async"><figcaption>Illustration originale</figcaption></figure>
+        <p class="c-txt c-long">Le ciment est l'un des matériaux les plus polluants au monde. En 2031, un béton capable d'absorber du CO₂ pendant qu'il durcit devient la norme dans la construction. Chaque immeuble, chaque pont, chaque route stocke désormais du carbone au lieu d'en ajouter. Les villes, qui grandissent toujours, deviennent peu à peu des puits de carbone.</p>
+        <p class="c-txt c-court">Un béton qui capte le CO₂ en durcissant devient la norme de construction.</p>
+        <p class="why"><em>Au musée parce que</em> les villes commencent à nettoyer l'air au lieu de le polluer.</p>
+      </article>
+      <article class="cartel" data-year="2033" data-medium="ar">
+        <p class="tag" data-kind="futur">Souvenir du futur</p>
+        <p class="c-date"><time datetime="2033">2033</time></p>
+        <h3>Le vaccin universel contre la grippe.</h3>
+        <figure class="c-fig"><img src="assets/images/f-grippe.svg" width="320" height="200" alt="Illustration : une seringue, un bouclier et un virus tenu à distance, avec la mention « 10 ans »." decoding="async"><figcaption>Illustration originale</figcaption></figure>
+        <p class="c-txt c-long">Chaque année, il fallait deviner quelles souches de grippe circuleraient et fabriquer un nouveau vaccin. En 2033, un vaccin vise une partie du virus qui ne change presque jamais. Une seule injection protège contre toutes les souches pendant dix ans. Les hôpitaux ne débordent plus chaque hiver, et le risque d'une grande pandémie grippale recule fortement.</p>
+        <p class="c-txt c-court">Une seule injection protège contre toutes les souches pendant dix ans.</p>
+        <p class="why"><em>Au musée parce que</em> les épidémies saisonnières deviennent de l'histoire ancienne.</p>
+      </article>
+      <article class="cartel" data-year="2035" data-medium="ar">
+        <p class="tag" data-kind="futur">Souvenir du futur</p>
+        <p class="c-date"><time datetime="2035">2035</time></p>
+        <h3>La mine urbaine.</h3>
+        <figure class="c-fig"><img src="assets/images/f-mine.svg" width="320" height="200" alt="Illustration : une batterie entourée de deux flèches qui tournent en cercle, avec « Li · Co · Ni » et « ≈ 100 % »." decoding="async"><figcaption>Illustration originale</figcaption></figure>
+        <p class="c-txt c-long">Les batteries usées des téléphones, des vélos et des voitures électriques sont recyclées à presque 100 %. Le lithium, le cobalt et le nickel récupérés repartent dans de nouvelles batteries. Les déchets électroniques deviennent la première source de métaux de la planète : on les appelle la « mine urbaine ». Moins de mines à ciel ouvert, moins de pollution, moins de dépendance.</p>
+        <p class="c-txt c-court">Les batteries usées sont recyclées à presque 100 % ; les déchets électroniques deviennent la première source de métaux.</p>
+        <p class="why"><em>Au musée parce qu'</em>on cesse de creuser la Terre pour fabriquer nos objets.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Salle 5 · 2037 → 2046 · les souvenirs qui s'effacent ============ -->
+  <section class="room r5" id="salle-5" data-room="5" aria-labelledby="t5">
+    <div class="r5-year" aria-hidden="true"><span>2038</span><span>2041</span><span>2043</span><span>2046</span></div>
+    <div class="room-head">
+      <p class="kicker">Salle 5 · 2037 → 2046</p>
+      <h2 id="t5" tabindex="-1">Le futur lointain</h2>
+      <p class="room-note">Souvenirs qui s'effacent</p>
+    </div>
+    <div class="cartels depth">
+      <article class="cartel" data-year="2038" data-medium="memoire">
+        <p class="tag" data-kind="futur">Souvenir du futur</p>
+        <p class="c-date"><time datetime="2038">2038</time></p>
+        <h3>Une base permanente sur la Lune.</h3>
+        <figure class="c-fig"><img src="assets/images/f-lune.svg" width="320" height="200" alt="Illustration au trait pâle : des dômes posés sur le sol lunaire, la Terre dans le ciel." decoding="async"><figcaption>Illustration originale</figcaption></figure>
+        <p class="c-txt c-long">Des équipes internationales vivent et travaillent toute l'année près du pôle Sud de la Lune, où la glace cachée dans les cratères fournit eau, oxygène et carburant. Les modules sont recouverts de régolithe pour se protéger des radiations. On y étudie l'Univers depuis la face cachée, à l'abri du bruit radio de la Terre. C'est une escale vers Mars.</p>
+        <p class="c-txt c-court">Des équipes internationales y vivent et y travaillent toute l'année.</p>
+        <p class="why"><em>Au musée parce que</em> l'Humanité habite enfin un autre monde.</p>
+      </article>
+      <article class="cartel" data-year="2041" data-medium="memoire">
+        <p class="tag" data-kind="futur">Souvenir du futur</p>
+        <p class="c-date"><time datetime="2041">2041</time></p>
+        <h3>La Grande Muraille verte est achevée.</h3>
+        <figure class="c-fig"><img src="assets/images/f-muraille.svg" width="320" height="200" alt="Illustration au trait pâle : une rangée d&#x27;arbres qui traverse l&#x27;horizon sous le soleil." decoding="async"><figcaption>Illustration originale</figcaption></figure>
+        <p class="c-txt c-long">Lancée en 2007 par l'Union africaine, la Grande Muraille verte devait traverser le Sahel sur environ 8 000 km, de la Mauritanie à Djibouti. En 2041, la bande d'arbres, de cultures et de terres restaurées est complète. Des villages qui se vidaient retrouvent de l'eau, du travail et des récoltes. Le désert recule là où on le disait invincible.</p>
+        <p class="c-txt c-court">La bande d'arbres et de cultures qui traverse le Sahel, de la Mauritanie à Djibouti, est complète.</p>
+        <p class="why"><em>Au musée parce que</em> le désert recule là où on le croyait invincible.</p>
+      </article>
+      <article class="cartel" data-year="2043" data-medium="memoire">
+        <p class="tag" data-kind="futur">Souvenir du futur</p>
+        <p class="c-date"><time datetime="2043">2043</time></p>
+        <h3>La première centrale à fusion sur le réseau.</h3>
+        <figure class="c-fig"><img src="assets/images/f-fusion.svg" width="320" height="200" alt="Illustration au trait pâle : un anneau de fusion relié par une ligne électrique aux immeubles d&#x27;une ville." decoding="async"><figcaption>Illustration originale</figcaption></figure>
+        <p class="c-txt c-long">Trente ans après les premières expériences d'ignition, une centrale à fusion envoie pour la première fois son électricité sur le réseau, de façon continue. Elle alimente une ville entière, sans émissions de CO₂ et sans déchets à vie longue. Le combustible, tiré de l'eau de mer et du lithium, est presque inépuisable…</p>
+        <p class="c-txt c-court">L'électricité des étoiles alimente une ville entière.</p>
+        <p class="why"><em>Au musée parce que</em> l'énergie propre devient abondante.</p>
+      </article>
+      <article class="cartel" data-year="2046" data-medium="memoire">
+        <p class="tag" data-kind="futur">Souvenir du futur</p>
+        <p class="c-date"><time datetime="2046">2046</time></p>
+        <h3>…<span class="sr-only"> (titre effacé)</span></h3>
+        <figure class="c-fig"><img src="assets/images/f-vide.svg" width="320" height="200" alt="Un cadre vide en pointillés, presque effacé." decoding="async"><figcaption>Illustration originale</figcaption></figure>
+        <p class="c-txt c-long">Ce que nous avons vu en 2046… le souvenir est trop flou. À vous de le construire.</p>
+        <p class="c-txt c-court">Ce que nous avons vu en 2046… le souvenir est trop flou. À vous de le construire.</p>
+        <p class="why"><em>Au musée parce que</em> l'avenir n'est pas encore écrit.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Sortie ============ -->
+  <section class="room exit" id="sortie" data-room="6" aria-labelledby="tSortie">
+    <div class="exit-inner">
+      <h2 id="tSortie" tabindex="-1">Vos souvenirs du futur se sont effacés. <span>Il vous reste à le construire.</span></h2>
+      <div class="exit-frise" id="exitFrise" aria-hidden="true"></div>
+      <button class="btn btn-back" type="button" data-go="0">Revenir à l'entrée</button>
+    </div>
+  </section>
+
+  <div class="scroller" id="scroller" aria-hidden="true"></div>
+</main>
+
+<!-- where am I between 2006 and 2046 -->
+<div class="prog" id="prog" aria-hidden="true">
+  <span class="prog-lab">2006</span>
+  <div class="prog-track">
+    <div class="prog-past"></div><div class="prog-future"></div>
+    <div class="prog-fill-past" id="progPast"></div><div class="prog-fill-future" id="progFuture"></div>
+    <span class="prog-head" id="progHead"><span id="progYear">2006</span></span>
+  </div>
+  <span class="prog-lab prog-lab-end">2046</span>
+</div>
+
+<p class="sr-only" id="live" aria-live="polite"></p>
+<p class="no-gl-note" id="noGl" hidden>Votre navigateur n'affiche pas la 3D : le musée reste visitable avec un fond simplifié.</p>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

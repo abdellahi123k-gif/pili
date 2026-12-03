@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><g fill="none" stroke="#d9ffb0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M60 176V70h60v106M120 176V40h70v136M190 176V96h70v80M30 176h260"/>
+<path d="M76 88h28M76 108h28M76 128h28M76 148h28M136 60h38M136 80h38M136 100h38M136 120h38M136 140h38M206 116h38M206 136h38M206 156h38" stroke-dasharray="6 6"/>
+<path d="M44 30c14 10 14 24 30 30M270 40c-14 12-20 26-40 34M290 110c-10 4-18 6-26 10" stroke-dasharray="2 6"/>
+<path d="M66 54l8 6-10 2M222 70l8 4-9 4M258 116l6 4-8 2"/>
+<text x="38" y="24" fill="#d9ffb0" stroke="none" font-family="Lexend, sans-serif" font-size="16">CO₂</text>
+<text x="262" y="30" fill="#d9ffb0" stroke="none" font-family="Lexend, sans-serif" font-size="16">CO₂</text></g></svg>
