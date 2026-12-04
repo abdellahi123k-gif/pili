@@ -7,6 +7,8 @@ Le visiteur ne fait qu'une chose : **faire défiler** (molette, pavé tactile, d
 
 **À tester ici :** <https://abdellahi123k-gif.github.io/pili/> (aucune installation ; ordinateur ou téléphone).
 
+**Vidéo de démonstration (1 min 16) :** <https://abdellahi123k-gif.github.io/pili/demo-pli.mp4>
+
 **Le concept.** Pli est un marque-page de papier plié qui vit dans le coin bas de l'écran. Il observe la visite (salle, objet affiché, défilement) et ne parle que lorsqu'il est utile : une phrase courte, une action qui la fait, et un lien « Pourquoi je dis ça ? ». Quand on lui demande le silence, il se roule en deux yeux au bord bas de l'écran.
 
 **Situations à tester (moins de 30 s chacune)**
