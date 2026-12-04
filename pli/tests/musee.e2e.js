@@ -258,8 +258,8 @@ const groups = {
     await p.waitForFunction(() => +document.documentElement.dataset.room === 4, { timeout: 8000, polling: 100 });
     await wait(2500);
     const m = await p.evaluate(() => ({ open: !document.querySelector('.pli-bubble').hidden, state: document.querySelector('.pli-root').dataset.state }));
-    check('« Chut » : Pli se tait, même en mode d’antan, et dort adossé au bord', !m.open && m.state === 'sleep', m);
-    await p.click('.pli-launcher'); await wait(500);
+    check('« Chut » : Pli se tait, même en mode d’antan, et dort (deux yeux au bord bas)', !m.open && m.state === 'sleep', m);
+    await p.click('.pli-launcher'); await wait(1200);   // réveil : les yeux sautent et redescendent (0,7 s), puis l'aide s'ouvre
     await clickBtn(p, /Réglages/);
     const s = await bubbleText(p);
     check('réglages : fréquence (dont « dès que je peux aider »), mode d’antan, tout petit, animations', /Dès que je peux aider/.test(s) && /Mode d’antan/.test(s) && /tout petit/.test(s), { s: s.slice(0, 300) });
@@ -332,6 +332,38 @@ const groups = {
     check('au repos, Pli ne cache aucun texte du musée (téléphone et ordinateur, 7 paliers chacun)', out.every((s) => s.split(':')[2] === '0'), out);
   },
 
+  // veille_chevauchement : en veille, les deux yeux au bord bas ne touchent ni la mini-frise .prog ni le cartel affiché, à chaque palier
+  async veilleChevauchement(b) {
+    const fs = require('fs');
+    const dir = path.join(__dirname, '..', 'preuves'); fs.mkdirSync(dir, { recursive: true });
+    const out = [], ink = [];
+    for (const [w, h, mobile, shot] of [[1440, 900, false, 'veille-desktop.png'], [390, 844, true, 'veille-mobile.png']]) {
+      const p = await openPage(b, { w, h, mobile });
+      await p.addScriptTag({ content: INK });
+      await p.evaluate(() => pliMusee.mute('session'));
+      await p.waitForFunction(() => pliMusee.sleepInfo().napping, { timeout: 8000, polling: 100 });
+      for (let k = 0; k <= 22; k++) {
+        await goStop(p, k); await wait(k >= 1 && k <= 21 ? 500 : 300);
+        const r = await p.evaluate(() => {
+          const inter = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+          const eyes = [...document.querySelectorAll('.pli-sleep-eye')].map((e) => e.getBoundingClientRect());
+          const box = { left: Math.min(...eyes.map((e) => e.left)), right: Math.max(...eyes.map((e) => e.right)), top: Math.min(...eyes.map((e) => e.top)), bottom: Math.max(...eyes.map((e) => e.bottom)) };
+          const prog = document.querySelector('.prog'), pr = prog ? prog.getBoundingClientRect() : null;
+          const c = PliMusee.etat.cartel, el = c ? document.querySelectorAll('#salle-' + c.r + ' .cartels > .cartel')[c.i] : null;
+          return { prog: pr ? Math.round(inter(box, pr)) : 0, cartel: el ? Math.round(inter(box, el.getBoundingClientRect())) : 0, ink: window.__ink(box), shown: getComputedStyle(document.querySelector('.pli-sleep-eyes')).display !== 'none', state: pliMusee.state };
+        });
+        out.push(`${w}:${k}:${r.prog}:${r.cartel}:${r.shown && r.state === 'sleep' ? 'veille' : r.state}`);
+        ink.push(r.ink);
+        if (k === 2) await p.screenshot({ path: path.join(dir, shot) });
+      }
+      if (p.errors.length) out.push('erreurs:' + p.errors.join('|'));
+      await p.ctx.close();
+    }
+    check('veille_chevauchement : à 1440 × 900 et 390 × 844, à chacun des 23 paliers, les yeux ne touchent ni .prog ni le cartel affiché (captures pli/preuves/veille-*.png)',
+      out.every((s) => /^\d+:\d+:0:0:veille$/.test(s)), out.filter((s) => !/^\d+:\d+:0:0:veille$/.test(s)));
+    check('veille : les yeux ne cachent aucun texte du musée (23 paliers × 2 tailles)', ink.every((a) => a === 0), 'texte caché (px²) par palier : ' + ink.join(','));
+  },
+
   async telephone(b) {
     const p = await openPage(b, { w: 390, h: 844, mobile: true });
     await goStop(p, 7); await wait(800);
@@ -351,7 +383,7 @@ const groups = {
   const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new' });
   // WebGL réel (rendu logiciel) : le musée complet avec Pli, sans erreur
   const gl = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] });
-  const names = Object.keys(groups);
+  const names = Object.keys(groups).filter((n) => !process.env.ONLY || process.env.ONLY.split(',').includes(n));   // ONLY=veilleChevauchement,preferences
   const pool = names.slice(), running = [];
   const runOne = async (n) => { try { await groups[n](browser); } catch (e) { check(`${n} : ${e.message.split('\n')[0]}`, false); } };
   const glRun = (async () => {

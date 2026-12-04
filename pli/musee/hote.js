@@ -87,12 +87,15 @@
   /* ---------- démarrage ---------- */
   function demarrer() {
     if (!doc.getElementById('pli-musee-style')) doc.head.appendChild(el('style', { id: 'pli-musee-style', text: STYLE }));
-    pli = g.Pli.create({
-      name: 'Pli', lang: 'fr', position: 'end', storageKey: 'pli-musee',
+    // paramètres réservés aux tests (tools/captures.py --only veille) : sauts de veille accélérés, langue, coin
+    var q = g.location.search, test = /[?&]pli_test=veille(&|$)/.test(q);
+    var qLang = (q.match(/[?&]pli_lang=(fr|en|ar)(&|$)/) || [])[1], qPos = (q.match(/[?&]pli_pos=(start|end)(&|$)/) || [])[1];
+    pli = g.Pli.create(Object.assign({
+      name: 'Pli', lang: qLang || 'fr', position: qPos || 'end', storageKey: 'pli-musee',
       theme: THEMES[html.dataset.theme] || 'light', bookmark: false, avoidText: true,   // salles en calques : la place libre change d'un objet à l'autre
       rules: NS.regles(A),
       onEvent: function (type, detail) { (NS.journal = NS.journal || []).push([type, detail]); if (NS.journal.length > 200) NS.journal.shift(); }
-    });
+    }, test ? { sleepHopEvery: [600, 1200], sleepBlinkEvery: [400, 600] } : {}));
     NS.pli = g.pliMusee = pli;
 
     NS.contexte.demarrer({
